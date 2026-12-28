@@ -34,7 +34,7 @@ jobs:
       - run: pytest -v -n 4 --junitxml=report/junit.xml
       - run: python scripts/gallery.py
         if: ${{ !cancelled() }}
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with: { name: gallery, path: report }
 
@@ -49,11 +49,18 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with: { name: gallery, path: report }
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with: { path: report }
       - id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub does not always find the uploaded report at once. Wait and try one more time.
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.pages.outcome == 'failure'
+        uses: actions/deploy-pages@v5
