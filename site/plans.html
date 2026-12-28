@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choose a pass | Route 9</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'light'</script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f6f54"/><path d="M8 9h16v11H8z" fill="#fff"/><path d="M10 11h5v4h-5zM17 11h5v4h-5z" fill="#1f6f54"/><circle cx="12" cy="22" r="2.5" fill="#fff"/><circle cx="20" cy="22" r="2.5" fill="#fff"/></svg> Route 9</a>
+      <nav aria-label="Main"><a href="index.html">Today</a><a href="plans.html" aria-current="page">Passes</a><a href="settings.html">Settings</a></nav>
+      <span class="updated">Updated <time id="now"></time></span>
+    </header>
+    <main>
+      <h1>Choose a pass</h1>
+      <div class="plans">
+        <section class="card"><h2>Day pass</h2><strong>Rs 150</strong><ul><li>All routes for one day</li><li>Starts with the first ride</li></ul><button class="button quiet" type="button">Buy day pass</button></section>
+        <section class="card best"><h2>Month pass</h2><strong>Rs 2,900</strong><ul><li>All routes for 30 days</li><li>Bring a child for free</li><li>Refund in the first 3 days</li></ul><button class="button" type="button">Buy month pass</button></section>
+        <section class="card"><h2>Student pass</h2><strong>Rs 1,700</strong><ul><li>All routes for 30 days</li><li>Needs a student card</li></ul><button class="button quiet" type="button">Buy student pass</button></section>
+      </div>
+    </main>
+    <script>document.getElementById('now').textContent = new Date().toLocaleTimeString('en-GB')</script>
+  </body>
+</html>

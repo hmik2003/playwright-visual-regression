@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '40 3 * * *' # every day at 08:40 in Islamabad
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    name: Visual tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The baselines were made in this same image. Fonts and browser never change by surprise.
+    container: mcr.microsoft.com/playwright/python:v1.66.1-noble
+    env:
+      HOME: /root
+      VISUAL_BASELINES: docker
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: pip install -r requirements.txt
+      - run: ruff check . && ruff format --check .
+      - run: pytest -v -n 4 --junitxml=report/junit.xml
+      - run: python scripts/gallery.py
+        if: ${{ !cancelled() }}
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with: { name: gallery, path: report }
+
+  gallery:
+    name: Publish gallery
+    needs: visual
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { name: gallery, path: report }
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: report }
+      - id: pages
+        uses: actions/deploy-pages@v4
