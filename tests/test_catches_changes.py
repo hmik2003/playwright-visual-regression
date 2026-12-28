@@ -36,7 +36,8 @@ def test_stays_quiet_when_nothing_changed(page, look, path):
     page.goto(f"/{path}")
     before = look()
     page.reload()
-    assert compare(before, look()).note.startswith("0 of")
+    result = compare(before, look())
+    assert result.same, result.note
 
 
 def test_the_clock_is_ignored(page, look):

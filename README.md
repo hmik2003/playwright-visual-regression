@@ -25,7 +25,7 @@ A functional test can pass while a button sits on top of the text. These tests t
 
 ## How it stays reliable
 
-- **More than 20 changed pixels fail the test**, out of about a million on a desktop page. The number was measured: different CI machines draw 1 or 2 pixels of a round corner differently, and the smallest planted mistake, a missing logo, changes 822. A limit of 5% of the page would miss seven of the eight.
+- **More than 20 changed pixels fail the test**, out of about a million on a desktop page. The number was measured: the browser can draw 1 or 2 pixels of a round corner differently from one picture to the next, and the smallest planted mistake, a missing logo, changes 822. A limit of 5% of the page would miss seven of the eight.
 - **The baselines come from one Docker image.** Letters look slightly different on Windows, macOS and Linux. CI and the command below use the same Playwright image, so a difference is always a real one.
 - **The clock is covered.** It is the only part of the page that is different every time.
 - **No outside website.** The pages are in [site](site), so nobody else's redesign can turn the run red.

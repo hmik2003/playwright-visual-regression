@@ -8,8 +8,8 @@ from PIL import Image, ImageChops
 # Browsers smooth the edges of letters and curves. A change this small in one colour (of 255) is not visible.
 COLOUR_TOLERANCE = 12
 
-# Two machines with different processors can draw 1 or 2 pixels of a round corner differently, even in the
-# same Docker image. The smallest mistake in test_catches_changes.py changes more than 800 pixels.
+# The browser can draw 1 or 2 pixels of a round corner differently from one picture to the next, even in
+# the same Docker image. The smallest mistake in test_catches_changes.py changes more than 800 pixels.
 ALLOWED_PIXELS = 20
 
 
