@@ -4,7 +4,7 @@ These tests compare two pictures from the same machine, so they run everywhere.
 """
 
 import pytest
-from compare import compare
+from compare import ALLOWED_PIXELS, compare
 from conftest import REPORT
 
 CHANGES = {
@@ -28,7 +28,7 @@ def test_notices_that(page, look, change):
     result = compare(before, look())
     (REPORT / "noticed").mkdir(parents=True, exist_ok=True)
     result.picture.save(REPORT / "noticed" / f"{change}.png")
-    assert not result.same, f"Nobody would have noticed that {change}"
+    assert result.changed_pixels > 10 * ALLOWED_PIXELS, f"It could be missed that {change}: {result.note}"
 
 
 @pytest.mark.parametrize("path", ["index.html", "plans.html", "settings.html"])
