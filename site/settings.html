@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings | Route 9</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'light'</script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f6f54"/><path d="M8 9h16v11H8z" fill="#fff"/><path d="M10 11h5v4h-5zM17 11h5v4h-5z" fill="#1f6f54"/><circle cx="12" cy="22" r="2.5" fill="#fff"/><circle cx="20" cy="22" r="2.5" fill="#fff"/></svg> Route 9</a>
+      <nav aria-label="Main"><a href="index.html">Today</a><a href="plans.html">Passes</a><a href="settings.html" aria-current="page">Settings</a></nav>
+      <span class="updated">Updated <time id="now"></time></span>
+    </header>
+    <main>
+      <h1>Settings</h1>
+      <form class="card" novalidate>
+        <p class="saved" role="status" hidden>Your settings are saved.</p>
+        <label>Name <input name="name" value="Sana Tariq" /></label>
+        <label>Phone <input name="phone" type="tel" aria-describedby="phone-error" /></label>
+        <p class="error" id="phone-error" hidden>Enter a phone number with 11 digits.</p>
+        <label>Home stop <select name="stop"><option>F-10 Markaz</option><option>Blue Area</option></select></label>
+        <label class="check"><input type="checkbox" checked /> Tell me when my bus is late</label>
+        <button class="button">Save settings</button>
+      </form>
+      <script>
+        const form = document.querySelector('form')
+        form.addEventListener('submit', (e) => {
+          e.preventDefault()
+          const good = /^\d{11}$/.test(form.phone.value)
+          form.phone.setAttribute('aria-invalid', String(!good))
+          document.getElementById('phone-error').hidden = good
+          form.querySelector('.saved').hidden = !good
+        })
+      </script>
+    </main>
+    <script>document.getElementById('now').textContent = new Date().toLocaleTimeString('en-GB')</script>
+  </body>
+</html>

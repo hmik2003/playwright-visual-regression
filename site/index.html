@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buses today | Route 9</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'light'</script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f6f54"/><path d="M8 9h16v11H8z" fill="#fff"/><path d="M10 11h5v4h-5zM17 11h5v4h-5z" fill="#1f6f54"/><circle cx="12" cy="22" r="2.5" fill="#fff"/><circle cx="20" cy="22" r="2.5" fill="#fff"/></svg> Route 9</a>
+      <nav aria-label="Main"><a href="index.html" aria-current="page">Today</a><a href="plans.html">Passes</a><a href="settings.html">Settings</a></nav>
+      <span class="updated">Updated <time id="now"></time></span>
+    </header>
+    <main>
+      <h1>Buses today</h1>
+      <section class="tiles">
+        <div class="card"><strong>24</strong><span>buses on the road</span></div>
+        <div class="card"><strong>3,180</strong><span>trips so far</span></div>
+        <div class="card"><strong>92%</strong><span>on time</span></div>
+        <div class="card"><strong>2</strong><span>stops closed</span></div>
+      </section>
+      <section class="split">
+        <div class="card"><h2>Passengers by hour</h2><div class="bars"><div><i style="height:35%"></i>6am</div><div><i style="height:95%"></i>8am</div><div><i style="height:60%"></i>10am</div><div><i style="height:48%"></i>12pm</div><div><i style="height:52%"></i>2pm</div><div><i style="height:78%"></i>4pm</div><div><i style="height:90%"></i>6pm</div><div><i style="height:40%"></i>8pm</div></div></div>
+        <div class="card"><h2>Next departures</h2><table><tr><th scope="row">F-10 Markaz</th><td>14:05</td><td><span class="tag">On time</span></td></tr><tr><th scope="row">Faisal Mosque</th><td>14:12</td><td><span class="tag late">6 min late</span></td></tr><tr><th scope="row">Blue Area</th><td>14:20</td><td><span class="tag">On time</span></td></tr><tr><th scope="row">Rawal Lake</th><td>14:31</td><td><span class="tag">On time</span></td></tr></table></div>
+      </section>
+    </main>
+    <script>document.getElementById('now').textContent = new Date().toLocaleTimeString('en-GB')</script>
+  </body>
+</html>
