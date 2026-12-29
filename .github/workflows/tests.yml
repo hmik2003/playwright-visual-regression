@@ -45,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: write
       pages: write
       id-token: write
     environment:
@@ -64,3 +65,9 @@ jobs:
       - id: retry
         if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # GitHub switches daily runs off after 60 days without a commit. This keeps them on.
+      - name: Keep the daily run on
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
