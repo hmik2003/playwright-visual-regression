@@ -40,8 +40,9 @@ def test_stays_quiet_when_nothing_changed(page, look, path):
     assert result.same, result.note
 
 
-def test_the_clock_is_ignored(page, look):
+@pytest.mark.parametrize("time", ["00:00:00", "11:11:11"])
+def test_the_clock_is_ignored(page, look, time):
     page.goto("/index.html")
     before = look()
-    page.evaluate("document.getElementById('now').textContent = '00:00:00'")
+    page.evaluate("time => document.getElementById('now').textContent = time", time)
     assert compare(before, look()).same

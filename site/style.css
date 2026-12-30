@@ -56,3 +56,6 @@ input[aria-invalid='true'] { border: 2px solid var(--warn); }
 [hidden] { display: none; }
 @media (max-width: 820px) { .tiles { grid-template-columns: repeat(2, 1fr); } .split, .plans { grid-template-columns: 1fr; } .updated { margin-left: 0; } }
 @media (max-width: 480px) { header { padding: 12px 16px; } main { padding: 20px 16px; } nav { width: 100%; } nav a { flex: 1; text-align: center; padding: 6px 4px; } h1 { font-size: 26px; } }
+
+/* Two ones in a row are normally pulled together. Without this the clock would be narrower at 11:11. */
+#now { font-kerning: none; }
